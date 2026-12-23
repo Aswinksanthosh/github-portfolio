@@ -890,6 +890,35 @@
     #experience .mini-card { cursor: default; }
     .navbar a.nav-proj.active-link { background: var(--secondary); color: #fff; box-shadow: 0 4px 12px rgba(37,99,235,0.3); }
     .navbar a.nav-proj:hover:not(.active-link) { background: rgba(37,99,235,0.12); color: var(--secondary); }
+  
+    /* Vibe Hub page */
+    .vh-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1.5rem 0 0; }
+    .vh-fact { background: rgba(255,255,255,0.75); border: 1px solid var(--glass-border); border-radius: 20px; padding: 1.2rem 1.4rem; }
+    .vh-fact b { display: block; color: var(--secondary); font-size: 0.8rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: .3rem; }
+    .vh-flow { display: grid; gap: 1.8rem; margin: 1.5rem 0; }
+    .vh-flow.n3 { grid-template-columns: repeat(3, 1fr); }
+    .vh-flow.n4 { grid-template-columns: repeat(4, 1fr); }
+    .vh-node { position: relative; background: #fff; border: 1px solid var(--primary-dark); border-top: 5px solid var(--secondary); border-radius: 16px; padding: .9rem 1rem; text-align: left; box-shadow: 0 4px 14px rgba(37,99,235,0.08); }
+    .vh-node b { display: block; color: var(--navy); margin-bottom: .25rem; }
+    .vh-node span { color: var(--text-muted); font-size: .92rem; line-height: 1.45; display: block; }
+    .vh-node.green { border-top-color: #16A34A; } .vh-node.amber { border-top-color: #D97706; } .vh-node.red { border-top-color: #DC2626; } .vh-node.navy { border-top-color: var(--navy); }
+    .vh-flow.seq .vh-node:not(:last-child)::after { content: '\2192'; position: absolute; right: -1.4rem; top: 50%; transform: translateY(-50%); color: var(--secondary); font-weight: 700; font-size: 1.3rem; }
+    .vh-flow.seq.two .vh-node:not(:last-child)::after { content: '\2194'; }
+    .vh-road { margin: 1rem auto; max-width: 640px; padding: .9rem 1.2rem; border-radius: 100px; text-align: center; background: var(--navy); color: #fff; font-weight: 600; font-size: .95rem; }
+    .vh-road small { display: block; font-weight: 400; opacity: .85; margin-top: .15rem; }
+    .vh-tour { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
+    .vh-tour figure { margin: 0; background: rgba(255,255,255,0.7); border: 1px solid var(--glass-border); border-radius: 24px; padding: 1rem; }
+    .vh-tour img { width: 100%; border-radius: 14px; cursor: zoom-in; display: block; }
+    .vh-tour figcaption { margin-top: .7rem; color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
+    .vh-tour figcaption b { color: var(--navy); }
+    .vh-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem 2rem; margin: 0; }
+    .vh-gloss dt { font-weight: 700; color: var(--navy); margin-top: .6rem; }
+    .vh-gloss dd { margin: .15rem 0 0; color: var(--text-muted); line-height: 1.6; }
+    @media (max-width: 900px) {
+      .vh-flow.n3, .vh-flow.n4 { grid-template-columns: 1fr; gap: 2rem; }
+      .vh-flow.seq .vh-node:not(:last-child)::after { content: '\2193'; right: 50%; top: auto; bottom: -1.7rem; transform: translateX(50%); }
+      .vh-flow.seq.two .vh-node:not(:last-child)::after { content: '\2195'; }
+    }
   </style>
 </head>
 <body>
@@ -906,6 +935,7 @@
     <span class="divider"></span>
     <div class="nav-links">
       <span class="projects-label">Check out my projects:</span>
+      <a class="nav-proj" href="#view-project6" data-order="10">Vibe Hub</a>
       <a class="nav-proj" href="#view-project4" data-order="8">French</a>
       <a class="nav-proj" href="#view-project5" data-order="9">RemotePC</a>
       <a class="nav-proj" href="#view-project1" data-order="5">n8n</a>
@@ -934,7 +964,7 @@
           <span class="chip">Ottawa, ON</span>
           <span class="chip">Python &middot; Django</span>
           <span class="chip">Open to work</span>
-          <span class="chip"> 5 projects</span>
+          <span class="chip"> 6 projects</span>
         </div>
         <div class="cta-row">
           <a class="cta cta-main" href="Aswin-Santhosh-CV.pdf" download>Download CV</a>
@@ -986,6 +1016,12 @@
         <h2 class="section-label">/ projects</h2>
         <p class="section-hint">Tap a project to see the details.</p>
         <div class="project-grid">
+          <article class="proj-card" role="link" tabindex="0" aria-label="View Vibe Hub project" onclick="switchView('project6', null, 10)" onkeydown="if(event.key==='Enter'){switchView('project6', null, 10)}">
+            <h3>Vibe Hub</h3>
+            <p>A control panel for my own laptop that I open on my phone: projects, recording, sound, power and notes. Built with AI and 550+ tests, private by design.</p>
+            <div class="proj-tags"><span>Node.js</span><span>Tailscale</span><span>AI-built</span></div>
+            <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
+          </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View French Class Notes project" onclick="switchView('project4', null, 8)" onkeydown="if(event.key==='Enter'){switchView('project4', null, 8)}">
             <h3>French Class Notes</h3>
             <p>Mobile-first French learning site with tap-to-hear. Progress is saved online with Google sign-in.</p>
@@ -1367,6 +1403,95 @@
           <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Screenshots</h3>
           <div class="project-grid" style="margin-top: 1rem;"><div class="mini-card" style="padding: 1rem;"><img src="RemotePc/phone-home.png" alt="Power, Lock and Steam" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Power, Lock and Steam</p></div><div class="mini-card" style="padding: 1rem;"><img src="RemotePc/phone-more.png" alt="Media, apps and custom buttons" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Media, apps and custom buttons</p></div></div>
           <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.95rem;">Screenshots use demo data. Parts of the remote started from the MIT-licensed Jarvis project by Aditya Dewaskar (credited in the README).</p>
+          <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+        </div>
+      </section>
+    </div>
+
+
+    <div id="view-project6" class="page-view">
+      <section>
+        <h2 class="section-label">/ phone control panel</h2>
+        <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">vibe hub</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">A control panel for my own laptop that I open on my phone. Built with an AI coding agent, tested, and private.</p>
+        <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
+
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">In one minute</h3>
+          <div class="vh-facts">
+            <div class="vh-fact"><b>What it is</b>A web page that runs on my laptop. I open it on my phone and get big, simple buttons.</div>
+            <div class="vh-fact"><b>Why I made it</b>I code from my phone, but my laptop does the heavy work: tests, videos and games. The Hub links the two.</div>
+            <div class="vh-fact"><b>How it is built</b>Plain Node.js with no extra packages, 550+ automated tests, written together with Claude Code.</div>
+          </div>
+          <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">Who is it for?</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">It started as a tool for me, but anyone who codes with an AI agent and owns a spare laptop can use the same idea. If you want to start a project on the bus, check that it works at home, and keep your private notes private, this is one way to do it. You do not need to know what is inside to use it: every feature is a button with a plain label.</p>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">How it all connects</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">Two paths. The <strong>code path</strong> moves my work from my phone to my laptop. The <strong>control path</strong> lets my phone press buttons on the laptop.</p>
+          <p style="margin: 1.5rem 0 .3rem; font-weight: 700; color: var(--navy);">1. The code path</p>
+          <div class="vh-flow seq n4">
+            <div class="vh-node"><b>My phone</b><span>I describe the change I want.</span></div>
+            <div class="vh-node green"><b>Claude Code (cloud)</b><span>Writes the change and runs the tests.</span></div>
+            <div class="vh-node amber"><b>GitHub</b><span>After I say yes, it is saved on the main branch.</span></div>
+            <div class="vh-node navy"><b>My laptop</b><span>I tap Update &amp; restart and it pulls the new code.</span></div>
+          </div>
+          <p style="margin: 1.5rem 0 .3rem; font-weight: 700; color: var(--navy);">2. The control path</p>
+          <div class="vh-flow seq two n3">
+            <div class="vh-node"><b>My phone</b><span>Opens the Hub page.</span></div>
+            <div class="vh-node amber"><b>Tailscale</b><span>A private road that only my own devices can use.</span></div>
+            <div class="vh-node navy"><b>Vibe Hub on my laptop</b><span>Does the action, for example save a clip.</span></div>
+          </div>
+          <div class="vh-road">Nothing is opened to the public internet<small>Each phone also needs its own key, and risky actions need a PIN.</small></div>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">A tour of the tabs</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">The bottom bar has three main tabs. Each one has its own row of small tabs at the top. Tap any picture to enlarge it.</p>
+
+          <p style="margin: 1.5rem 0 .3rem; font-weight: 700; color: var(--navy);">Code: my daily coding tools</p>
+          <div class="vh-tour"><figure><img src="VibeHub/hub-console.png" alt="Console tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Console.</b> Run a command on the laptop from my phone. Normal mode needs no PIN; Admin mode needs one. A clipboard helps me move text between the laptop and the phone.</figcaption></figure><figure><img src="VibeHub/hub-projects.png" alt="Projects tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Projects.</b> Every project folder on the laptop in one list. One tap pulls the newest code from GitHub.</figcaption></figure><figure><img src="VibeHub/hub-services.png" alt="Services tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Services.</b> My other small tools (like the PC remote), with buttons to start, stop or restart them.</figcaption></figure></div>
+
+          <p style="margin: 2rem 0 .3rem; font-weight: 700; color: var(--navy);">Gaming: recording and laptop controls</p>
+          <div class="vh-tour"><figure><img src="VibeHub/hub-record.png" alt="Record tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Record.</b> Instant replay always keeps the last few minutes, so I can save a great moment after it happens. A clock shows how long it has been on. For long videos there is a normal recording with a Cancel and restart button and its own video settings.</figcaption></figure><figure><img src="VibeHub/hub-controls.png" alt="Controls tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Controls.</b> Volume and music, sleep and lock, a copy-and-paste clipboard, Steam, and a button for each app. Restart and shut down need a second tap, so I cannot press them by accident.</figcaption></figure></div>
+          <p style="color: var(--text-muted); line-height: 1.8; margin-top: 1rem;">There are also tabs for power plans and battery, an Away mode that keeps the laptop awake while I am out, and start-up options. A tab that does not work on this computer is greyed out and says why, instead of failing.</p>
+
+          <p style="margin: 2rem 0 .3rem; font-weight: 700; color: var(--navy);">Reference: my notes</p>
+          <div class="vh-tour"><figure><img src="VibeHub/hub-links.png" alt="Links tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Links.</b> My useful websites as coloured cards.</figcaption></figure><figure><img src="VibeHub/hub-repos.png" alt="Repos tab" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Repos.</b> Other people's projects I want to try, grouped by colour-coded category. A small Tasks list (maximum five) keeps me focused.</figcaption></figure></div>
+          <p style="margin-top: 1rem; color: var(--text-muted); font-size: 0.95rem;">All screenshots use demo data, never my real notes.</p>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">Where my data lives</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">I keep each kind of information in a different place, so a mistake in one place cannot leak another.</p>
+          <div class="vh-flow n4">
+            <div class="vh-node"><b>Public GitHub</b><span>Code, plus a short <em>memory.md</em> (my rules and past mistakes) and <em>context.md</em> (the project diary). Safe for anyone to read.</span></div>
+            <div class="vh-node green"><b>Private GitHub repo</b><span>Personal notes, plans and links. Only my account can read it. Public projects never copy from it.</span></div>
+            <div class="vh-node amber"><b>My laptop only</b><span>Videos, recordings and the Hub's own settings. They are never uploaded to GitHub.</span></div>
+            <div class="vh-node red"><b>Never saved in notes</b><span>Passwords and secret keys. I only write down the <em>name</em> of a secret, never its value.</span></div>
+          </div>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">How I built it with AI, and kept it safe</h3>
+          <ul class="detail-list">
+            <li><strong>Memory files:</strong> a short memory.md tells the AI my rules at the start of every chat, so it does not repeat old mistakes. When it did repeat one, I found the real cause (an old note that disagreed with a new rule) and fixed the note.</li>
+            <li><strong>Tests before every push:</strong> more than 550 automated tests, and GitHub runs them again on every change.</li>
+            <li><strong>I stay in charge:</strong> for anything visual I look at screenshots first and the AI waits for my yes before it saves to main. There is one branch only: main.</li>
+            <li><strong>Fixed buttons, not free text:</strong> each button sends one known action word. The phone cannot send its own command to the laptop, except through the PIN-protected Console.</li>
+            <li><strong>Private by default:</strong> reachable only over Tailscale, one key per phone, a PIN for risky actions, and no password stored in code.</li>
+          </ul>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">Easy-words glossary</h3>
+          <dl class="vh-gloss">
+            <div><dt>Repository (repo)</dt><dd>A project folder that GitHub keeps, with its whole history.</dd></div>
+            <div><dt>Main branch</dt><dd>The one official version of the code. Everything finished goes here.</dd></div>
+            <div><dt>Memory file</dt><dd>A short text file the AI reads first, with my rules and what already went wrong.</dd></div>
+            <div><dt>Tailscale</dt><dd>A private network between my own devices, like a private road that strangers cannot enter.</dd></div>
+            <div><dt>Tests</dt><dd>Small programs that check the app still works after every change.</dd></div>
+            <div><dt>Pairing key</dt><dd>A long random code that each phone holds, so the laptop knows it is mine.</dd></div>
+          </dl>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
+          <div class="tech-stack"><span>Node.js (no dependencies)</span><span>Plain JavaScript</span><span>Tailscale</span><span>GitHub Actions</span><span>node:test</span><span>Claude Code</span></div>
+
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">Honest status</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">I use it every day. The newest parts (Record, Controls and the normal recording) are still being tested on my own laptop, and the Hub is built for my own computers, so treat it as a working personal tool and a good example of how I build with AI, not as a polished product.</p>
+          <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
           <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
         </div>
       </section>
