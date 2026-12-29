@@ -1062,7 +1062,8 @@
     .vh-sim-sub { display: flex; gap: 3px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,79,163,.2); border-radius: 999px; padding: 2px; flex-wrap: wrap; }
     .vh-sim-sub button { flex: 1; border: 0; background: transparent; color: #cbd5e1; font-size: .62rem; font-weight: 700; padding: 4px 2px; border-radius: 999px; cursor: pointer; }
     .vh-sim-sub button.on { background: #ff5ca8; color: #160921; }
-    .vh-sim-body { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: .68rem; }
+    .vh-sim-body { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: .68rem; max-height: 195px; overflow-y: auto; padding-right: 2px; }
+    .vh-sim-hint { margin-top: 14px; text-align: center; font-size: .84rem; font-weight: 800; color: #ff5ca8; letter-spacing: .04em; }
     .vh-sim-card { background: rgba(34,18,52,.78); border: 1px solid rgba(255,79,163,.25); border-radius: 11px; padding: 7px 9px;
       display: flex; align-items: center; justify-content: space-between; gap: 6px; }
     .vh-sim-card b { font-size: .68rem; color: #fff; }
@@ -1709,6 +1710,7 @@
                     </div>
                   </div>
                   <div class="laptop-base"></div>
+                  <div class="vh-sim-hint">&larr; Try the demo</div>
                 </div>
               </div>
             </div>
@@ -2392,8 +2394,12 @@ Avoid: team sync</pre>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="lock">🔒 Lock PC</button>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="sleep">😴 Sleep</button>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="vol">🔊 Vol +</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="pwr">⚡ Power</button>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="steam">🎮 Steam</button>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="bt">🎧 AirPods</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="away">🌙 Screen Off</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="gpu">🖥️ NVIDIA</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="bat">🔋 80% Cap</button>
                 <button type="button" class="vh-sim-act" style="padding:7px;" data-g="openpc">RemotePc →</button>
               </div>`;
           }
