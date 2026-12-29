@@ -984,20 +984,26 @@
     .stage-caption { text-align: center; margin-top: 1rem; font-size: .86rem; color: #94a3b8; letter-spacing: .04em; }
     .stage-caption b { color: #38bdf8; }
 
-    /* 3D Phone */
-    .phone-3d { width: 158px; background: linear-gradient(160deg, #1e293b, #0f172a); border-radius: 26px; padding: 10px 9px 12px;
-      border: 2px solid rgba(148,163,184,.32); box-shadow: -14px 18px 34px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
-      transform: rotateY(18deg) rotateX(8deg) rotateZ(-2deg); transition: transform .5s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; }
-    .stage-3d:hover .phone-3d, .stage-3d.active-3d .phone-3d { transform: rotateY(10deg) rotateX(4deg) rotateZ(0deg) translateY(-4px); }
-    .phone-notch { width: 46px; height: 6px; border-radius: 99px; background: #020617; margin: 0 auto 8px; }
-    .phone-screen { background: #020617; border-radius: 18px; padding: 10px 8px; display: flex; flex-direction: column; gap: 7px; border: 1px solid rgba(56,189,248,.18); }
+    /* 3D Phone (Real ROG Vibe Hub Neon-Pink & Deep-Purple UI) */
+    .phone-3d { width: 196px; background: linear-gradient(160deg, #1b1128, #0c0614); border-radius: 30px; padding: 10px 8px 12px;
+      border: 2px solid rgba(255,79,163,.42); box-shadow: -16px 20px 38px rgba(0,0,0,.6), 0 0 24px rgba(255,79,163,.16);
+      transform: rotateY(16deg) rotateX(6deg) rotateZ(-2deg); transition: transform .35s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; }
+    .stage-3d:hover .phone-3d, .stage-3d.active-3d .phone-3d { transform: rotateY(8deg) rotateX(3deg) rotateZ(0deg) translateY(-4px); }
+    .phone-notch { width: 52px; height: 6px; border-radius: 99px; background: #050208; margin: 0 auto 8px; }
+    .phone-screen { background: linear-gradient(180deg, #160921 0%, #0d0716 100%); border-radius: 20px; padding: 10px 9px; display: flex; flex-direction: column; gap: 8px; border: 1px solid rgba(255,79,163,.22); }
+    .phone-rog-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .phone-rog-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-style: italic; font-size: .78rem; color: #ff4fa3; letter-spacing: .04em; }
+    .phone-rog-pill { font-size: .56rem; font-weight: 800; color: #160921; background: #ff5ca8; padding: 3px 7px; border-radius: 999px; box-shadow: 0 0 10px rgba(255,92,168,.5); }
+    .phone-rog-tabs { display: flex; gap: 4px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,79,163,.2); border-radius: 999px; padding: 2px; font-size: .56rem; font-weight: 700; color: #cbd5e1; }
+    .phone-rog-tabs span { flex: 1; text-align: center; padding: 3px 0; border-radius: 999px; }
+    .phone-rog-tabs span.on { background: #ff5ca8; color: #160921; }
     .phone-hdr { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #38bdf8; text-align: center; }
-    .phone-btn { position: relative; border: 1px solid rgba(56,189,248,.28); background: rgba(30,41,59,.85); color: #f8fafc;
-      border-radius: 10px; padding: 7px 8px; font-size: .7rem; font-weight: 700; cursor: pointer; text-align: left;
-      display: flex; align-items: center; justify-content: space-between; transition: transform .16s, background .2s, border-color .2s, box-shadow .2s; }
-    .phone-btn:hover { border-color: #38bdf8; background: rgba(14,165,233,.22); }
-    .phone-btn.pressed { transform: scale(.92) translateZ(-6px); background: linear-gradient(90deg, #0ea5e9, #2563eb);
-      border-color: #7dd3fc; box-shadow: 0 0 18px rgba(56,189,248,.65); }
+    .phone-btn { position: relative; border: 1px solid rgba(255,79,163,.3); background: rgba(34,18,52,.85); color: #f8fafc;
+      border-radius: 12px; padding: 8px 9px; font-size: .68rem; font-weight: 700; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; transition: transform .15s, background .2s, border-color .2s, box-shadow .2s; }
+    .phone-btn:hover { border-color: #ff5ca8; background: rgba(255,79,163,.2); }
+    .phone-btn.pressed { transform: scale(.93) translateZ(-6px); background: linear-gradient(90deg, #ff4fa3, #d946ef);
+      border-color: #fbcfe8; color: #fff; box-shadow: 0 0 18px rgba(255,79,163,.7); }
     .phone-btn.pressed::after { content: ''; position: absolute; inset: -4px; border-radius: 12px; border: 2px solid #38bdf8;
       animation: btnRipple .6s ease-out forwards; pointer-events: none; }
     @keyframes btnRipple { from { opacity: .9; transform: scale(.96); } to { opacity: 0; transform: scale(1.18); } }
@@ -1600,9 +1606,10 @@
                 <div class="phone-3d">
                   <div class="phone-notch"></div>
                   <div class="phone-screen">
-                    <div class="phone-hdr">Vibe Hub · Phone</div>
+                    <div class="phone-rog-top"><span class="phone-rog-logo">ROG</span><span class="phone-rog-pill">↻ Update</span></div>
+                    <div class="phone-rog-tabs"><span>Console</span><span class="on">Projects</span><span>Mind</span></div>
                     <button type="button" class="phone-btn" data-act="cmd"><span>Run + Copy</span><span>⌨️</span></button>
-                    <button type="button" class="phone-btn" data-act="pull"><span>Update All</span><span>⚡</span></button>
+                    <button type="button" class="phone-btn" data-act="pull"><span>Pull all repos</span><span>⚡</span></button>
                     <button type="button" class="phone-btn" data-act="mind"><span>Live Mind</span><span>✅</span></button>
                   </div>
                 </div>
