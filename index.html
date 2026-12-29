@@ -927,9 +927,9 @@
     .vh-flow.seq.two .vh-node:not(:last-child)::after { content: '\2194'; }
     .vh-road { margin: 1rem auto; max-width: 640px; padding: .9rem 1.2rem; border-radius: 100px; text-align: center; background: var(--navy); color: #fff; font-weight: 600; font-size: .95rem; }
     .vh-road small { display: block; font-weight: 400; opacity: .85; margin-top: .15rem; }
-    .vh-tour { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.5rem; margin-top: 1rem; }
-    .vh-tour figure { margin: 0; background: rgba(255,255,255,0.7); border: 1px solid var(--glass-border); border-radius: 24px; padding: 1rem; }
-    .vh-tour img { width: 100%; border-radius: 14px; cursor: zoom-in; display: block; }
+    .vh-tour { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.2rem; margin-top: .8rem; }
+    .vh-tour figure { margin: 0; width: min(100%, 280px); background: rgba(255,255,255,0.75); border: 1px solid var(--glass-border); border-radius: 22px; padding: .85rem; }
+    .vh-tour img { width: 100%; max-height: 340px; object-fit: contain; border-radius: 14px; cursor: zoom-in; display: block; }
     .vh-tour figcaption { margin-top: .7rem; color: var(--text-muted); font-size: .95rem; line-height: 1.5; }
     .vh-tour figcaption b { color: var(--navy); }
     .vh-gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: .8rem 2rem; margin: 0; }
