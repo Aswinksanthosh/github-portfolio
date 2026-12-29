@@ -1049,10 +1049,11 @@
     @keyframes btnRipple { from { opacity: .9; transform: scale(.96); } to { opacity: 0; transform: scale(1.18); } }
 
     /* Interactive Clickable ROG Vibe Hub Phone Simulator (Portfolio Slide 1) */
-    .vh-sim { width: min(100%, 285px); background: linear-gradient(160deg, #1b1128, #0c0614); border-radius: 32px; padding: 10px 9px 11px;
-      border: 2px solid rgba(255,79,163,.48); box-shadow: -16px 22px 44px rgba(0,0,0,.65), 0 0 28px rgba(255,79,163,.16);
-      transform: rotateY(10deg) rotateX(3deg); transition: transform .35s cubic-bezier(.22,1,.36,1); }
-    .vh-sim:hover { transform: rotateY(3deg) rotateX(1deg) translateY(-3px); }
+    .vh-sim { position: relative; z-index: 10; width: min(100%, 295px); background: linear-gradient(160deg, #1b1128, #0c0614); border-radius: 32px; padding: 10px 9px 11px;
+      border: 2px solid rgba(255,79,163,.52); box-shadow: 0 22px 48px rgba(0,0,0,.65), 0 0 28px rgba(255,79,163,.18);
+      transform: none; transition: box-shadow .25s ease; }
+    .vh-sim:hover { box-shadow: 0 24px 54px rgba(0,0,0,.7), 0 0 34px rgba(255,79,163,.3); }
+    .vh-sim button { touch-action: manipulation; position: relative; z-index: 2; }
     .vh-sim-scr { background: linear-gradient(180deg, #160921 0%, #0d0716 100%); border-radius: 22px; padding: 10px;
       border: 1px solid rgba(255,79,163,.22); display: flex; flex-direction: column; gap: 8px; min-height: 332px; color: #f8fafc; }
     .vh-sim-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
@@ -1082,7 +1083,7 @@
     @media (max-width: 640px) { .vh-sim { transform: none !important; width: 100%; max-width: 300px; } }
 
     /* Signal Beam */
-    .beam-3d { position: relative; width: 78px; height: 4px; border-radius: 99px; background: rgba(56,189,248,.18); overflow: visible; flex-shrink: 0; }
+    .beam-3d { position: relative; width: 78px; height: 4px; border-radius: 99px; background: rgba(56,189,248,.18); overflow: visible; flex-shrink: 0; pointer-events: none; }
     .beam-3d::before { content: ''; position: absolute; top: -3px; left: 0; width: 18px; height: 10px; border-radius: 99px;
       background: radial-gradient(circle, #7dd3fc 0%, #0ea5e9 65%, transparent 100%); box-shadow: 0 0 16px #38bdf8;
       opacity: 0; }
