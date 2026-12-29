@@ -1059,7 +1059,7 @@
     .vh-sim-stat { display: flex; align-items: center; gap: 5px; font-size: .58rem; color: #cbd5e1; flex-wrap: wrap; }
     .vh-sim-chip { padding: 2px 7px; border-radius: 999px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,79,163,.25); font-weight: 700; }
     .vh-sim-chip.slime { border-color: #38bdf8; color: #7dd3fc; box-shadow: 0 0 10px rgba(56,189,248,.35); }
-    .vh-sim-sub { display: flex; gap: 3px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,79,163,.2); border-radius: 999px; padding: 2px; }
+    .vh-sim-sub { display: flex; gap: 3px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,79,163,.2); border-radius: 999px; padding: 2px; flex-wrap: wrap; }
     .vh-sim-sub button { flex: 1; border: 0; background: transparent; color: #cbd5e1; font-size: .62rem; font-weight: 700; padding: 4px 2px; border-radius: 999px; cursor: pointer; }
     .vh-sim-sub button.on { background: #ff5ca8; color: #160921; }
     .vh-sim-body { flex: 1; display: flex; flex-direction: column; gap: 6px; font-size: .68rem; }
@@ -2315,9 +2315,9 @@ Avoid: team sync</pre>
         };
 
         const SUBS = {
-          code: [['projects', 'Projects'], ['console', 'Console']],
-          gaming: [['replay', 'Record'], ['controls', 'Controls']],
-          tasks: [['todo', 'Tasks'], ['mind', 'Live Mind'], ['links', 'Links']],
+          code: [['console', 'Console'], ['projects', 'Projects']],
+          gaming: [['replay', 'Record'], ['controls', 'Controls'], ['power', 'Power'], ['away', 'Away'], ['nvidia', 'Nvidia'], ['startup', 'Start-up']],
+          tasks: [['mind', 'Live Mind'], ['todo', 'Tasks'], ['links', 'Links']],
           remote: [['pc', 'Remote PC']]
         };
 
@@ -2338,8 +2338,14 @@ Avoid: team sync</pre>
               </div>`).join('');
           } else if (tab === 'code' && sub === 'console') {
             bodyEl.innerHTML = `
-              <div class="vh-sim-card"><div><b>git status -s</b><small>PowerShell · Normal</small></div><button type="button" class="vh-sim-act" data-cmd="git status -s">Run + Copy</button></div>
-              <div class="vh-sim-card"><div><b>node --test</b><small>Run 550+ unit tests</small></div><button type="button" class="vh-sim-act" data-cmd="node --test">Run + Copy</button></div>`;
+              <div class="vh-sim-card" style="flex-direction:column;align-items:stretch;gap:6px;">
+                <div style="display:flex;justify-content:space-between;align-items:center;"><b>PowerShell / CMD</b><small>Normal · No PIN</small></div>
+                <div style="font-family:monospace;font-size:.6rem;background:#090512;padding:6px 8px;border-radius:8px;color:#7dd3fc;">PS&gt; git status -s &amp;&amp; node --test</div>
+                <div style="display:flex;gap:5px;">
+                  <button type="button" class="vh-sim-act" style="flex:1;" data-cmd="git status -s">Run + Copy</button>
+                  <button type="button" class="vh-sim-act" style="flex:1;" data-cmd="node --test">Run Tests</button>
+                </div>
+              </div>`;
           } else if (tab === 'gaming' && sub === 'replay') {
             bodyEl.innerHTML = `
               <div class="vh-sim-card"><div><b>Instant Replay (30s)</b><small>Save clip to Videos/Clips</small></div><button type="button" class="vh-sim-act" data-g="clip">Save Clip</button></div>
@@ -2347,16 +2353,34 @@ Avoid: team sync</pre>
           } else if (tab === 'gaming' && sub === 'controls') {
             bodyEl.innerHTML = `
               <div class="vh-sim-card"><div><b>Steam Big Picture</b><small>Living-room TV mode</small></div><button type="button" class="vh-sim-act" data-g="steam">Launch</button></div>
-              <div class="vh-sim-card"><div><b>Power Mode</b><small>Balanced ↔ Efficiency</small></div><button type="button" class="vh-sim-act" data-g="pwr">Switch</button></div>`;
+              <div class="vh-sim-card"><div><b>Bluetooth AirPods</b><small>1-tap audio connect</small></div><button type="button" class="vh-sim-act" data-g="bt">Connect</button></div>`;
+          } else if (tab === 'gaming' && sub === 'power') {
+            bodyEl.innerHTML = `
+              <div class="vh-sim-card"><div><b>Power Plan</b><small>Efficiency · Balanced · Turbo</small></div><button type="button" class="vh-sim-act" data-g="pwr">Switch</button></div>
+              <div class="vh-sim-card"><div><b>Battery Limit</b><small>Cap charge at 80%</small></div><button type="button" class="vh-sim-act" data-g="bat">80% Cap</button></div>`;
+          } else if (tab === 'gaming' && sub === 'away') {
+            bodyEl.innerHTML = `
+              <div class="vh-sim-card"><div><b>Away Mode (4h)</b><small>Lid closed · Screen off</small></div><button type="button" class="vh-sim-act" data-g="away">Turn On</button></div>`;
+          } else if (tab === 'gaming' && sub === 'nvidia') {
+            bodyEl.innerHTML = `
+              <div class="vh-sim-card"><div><b>NVIDIA dGPU</b><small>Save battery &amp; heat</small></div><button type="button" class="vh-sim-act" data-g="gpu">Toggle GPU</button></div>`;
+          } else if (tab === 'gaming' && sub === 'startup') {
+            bodyEl.innerHTML = `
+              <div class="vh-sim-card"><div><b>Start-up Apps</b><small>Toggle login services</small></div><button type="button" class="vh-sim-act" data-g="start">Manage</button></div>`;
           } else if (tab === 'tasks' && sub === 'todo') {
             bodyEl.innerHTML = `
               <div class="vh-sim-card"><div><b>⬜ Try OpenChatCut</b><small>Local todo-me.md</small></div><button type="button" class="vh-sim-act" data-t="done">✓</button></div>
               <div class="vh-sim-card"><div><b>⬜ Test top 5 skills</b><small>Local todo-me.md</small></div><button type="button" class="vh-sim-act" data-t="done">✓</button></div>`;
           } else if (tab === 'tasks' && sub === 'mind') {
             bodyEl.innerHTML = `
-              <div class="vh-sim-card" style="border-color:#38bdf8;flex-direction:column;align-items:stretch;gap:4px;">
-                <b style="color:#7dd3fc;">✨ Live Mind · Active</b>
-                <small>✅ Per-Repo Toggles · ✅ Slime Bot · ⬜ Portfolio Polish</small>
+              <div class="vh-sim-card" style="border-color:#38bdf8;flex-direction:column;align-items:stretch;gap:6px;">
+                <div style="text-align:center;font-weight:800;color:#fff;background:rgba(56,189,248,.14);padding:5px;border-radius:8px;font-size:.64rem;">Interactive Vibe Hub Demo</div>
+                <div style="text-align:center;color:#38bdf8;font-size:.7rem;line-height:1;">↓</div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;font-size:.58rem;">
+                  <div style="background:rgba(255,255,255,.04);padding:5px;border-radius:7px;"><b style="color:#7dd3fc;">📱 Phone</b><small>✅ Console<br>✅ Projects</small></div>
+                  <div style="background:rgba(255,255,255,.04);padding:5px;border-radius:7px;"><b style="color:#7dd3fc;">💻 Laptop</b><small>✅ Tailscale<br>✅ Pushed</small></div>
+                </div>
+                <div style="text-align:center;color:#6ee7b7;font-weight:800;font-size:.6rem;">✓ Done</div>
               </div>`;
           } else if (tab === 'tasks' && sub === 'links') {
             bodyEl.innerHTML = `
@@ -2364,8 +2388,14 @@ Avoid: team sync</pre>
               <div class="vh-sim-card"><div><b>📦 Repos</b><small>Saved repos to try</small></div><button type="button" class="vh-sim-act" data-t="repos">Open</button></div>`;
           } else {
             bodyEl.innerHTML = `
-              <div class="vh-sim-card"><div><b>RemotePc Repo</b><small>Separate Windows PC remote</small></div><button type="button" class="vh-sim-act" data-g="lock">Lock PC</button></div>
-              <div class="vh-sim-card"><div><b>View RemotePc Page</b><small>Open dedicated project</small></div><button type="button" class="vh-sim-act" data-g="openpc">Open →</button></div>`;
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="lock">🔒 Lock PC</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="sleep">😴 Sleep</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="vol">🔊 Vol +</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="steam">🎮 Steam</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="bt">🎧 AirPods</button>
+                <button type="button" class="vh-sim-act" style="padding:7px;" data-g="openpc">RemotePc →</button>
+              </div>`;
           }
         };
 
@@ -2402,8 +2432,18 @@ Avoid: team sync</pre>
               clip: ['🟣 🎬 Saved', 'Replay Clip Saved (30s)', 'Written to Videos/Clips on laptop.'],
               rec: ['🔴 ⏺ Recording', 'Recording Started (1080p60)', 'Live timer synced to phone.'],
               steam: ['🔵 🎮 Steam', 'Steam Big Picture Launched', 'Switched living-room display automatically.'],
+              bt: ['🔵 🎧 Audio', 'AirPods Connected', 'Switched Windows output to Bluetooth headset.'],
               pwr: ['🟢 ⚡ Power', 'Power Mode → Efficiency', 'Laptop power plan updated over Tailscale.'],
-              lock: ['🔒 Locked', 'Windows PC Locked', 'Sent via RemotePc 192-bit pairing key.']
+              bat: ['🔋 Battery', 'Charge Limit → 80%', 'Battery conservation mode enabled.'],
+              away: ['🌙 Away Mode', 'Away Mode Active (4h)', 'Lid closed, screen off, Efficiency mode on.'],
+              gpu: ['🟢 🖥️ NVIDIA', 'dGPU Switched Off', 'Running on integrated graphics to save power.'],
+              start: ['⚙️ Start-up', 'Start-up Apps Updated', 'Saved for next Windows sign-in.'],
+              svc: ['🟢 ↻ Service', 'Background Service Restarted', 'Service is healthy and online.'],
+              qr: ['📱 Pairing', 'QR Code Ready', 'Scan on your phone for a 192-bit pairing key.'],
+              hc: ['✅ Healthy', 'All Checks Passed', 'Tailscale, Git, and Node 22 are online.'],
+              lock: ['🔒 Locked', 'Windows PC Locked', 'Sent via RemotePc 192-bit pairing key.'],
+              sleep: ['😴 Sleeping', 'Windows PC Put to Sleep', 'Low-power sleep triggered over Tailscale.'],
+              vol: ['🔊 Volume', 'System Volume → 80%', 'Audio level updated live on Windows PC.']
             };
             const m = map[g.dataset.g];
             if (m) pulse(m[0], m[1], m[2]);
