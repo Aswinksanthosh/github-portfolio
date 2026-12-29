@@ -1018,15 +1018,27 @@
         <div class="project-grid">
           <article class="proj-card" role="link" tabindex="0" aria-label="View Vibe Hub project" onclick="switchView('project6', null, 10)" onkeydown="if(event.key==='Enter'){switchView('project6', null, 10)}">
             <h3>Vibe Hub</h3>
-            <p>A control panel for my own laptop that I open on my phone: projects, recording, sound, power and notes. Built with AI and 550+ tests, private by design.</p>
-            <div class="proj-tags"><span>Node.js</span><span>Tailscale</span><span>AI-built</span></div>
+            <p>Turns my phone into a remote control panel for my Windows &amp; Bazzite laptops so I can avoid touching the laptop as much as possible — projects, Live AI Mind, recording timer, power &amp; setup over Tailscale.</p>
+            <div class="proj-tags"><span>Node.js</span><span>Tailscale</span><span>Live SSE</span><span>AI-built</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View French Class Notes project" onclick="switchView('project4', null, 8)" onkeydown="if(event.key==='Enter'){switchView('project4', null, 8)}">
             <h3>French Class Notes</h3>
-            <p>Mobile-first French learning site with tap-to-hear. Progress is saved online with Google sign-in.</p>
-            <div class="proj-tags"><span>PWA</span><span>Firebase</span><span>JavaScript</span></div>
+            <p>Mobile-first A1/A2/B1 French study site with tap-to-hear, TEF/TCF Speaking Practice (Gemini Live drills + bilingual Phone TTS), offline PWA mode, and Google cloud sync.</p>
+            <div class="proj-tags"><span>PWA</span><span>Firebase</span><span>Web Speech</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open live app &#8599;</a></div>
+          </article>
+          <article class="proj-card" role="link" tabindex="0" aria-label="View RemoteTv project" onclick="switchView('project7', null, 11)" onkeydown="if(event.key==='Enter'){switchView('project7', null, 11)}">
+            <h3>RemoteTv</h3>
+            <p>Automatic Fire TV controller over Wi-Fi ADB for Windows &amp; Bazzite: HDMI auto-wake, input switch, volume control, and hourly Open-Meteo weather &amp; sunset brightness tiers.</p>
+            <div class="proj-tags"><span>Node.js</span><span>ADB</span><span>Windows &amp; Linux</span></div>
+            <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/RemoteTv" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
+          </article>
+          <article class="proj-card" role="link" tabindex="0" aria-label="View Tutorials project" onclick="switchView('project8', null, 12)" onkeydown="if(event.key==='Enter'){switchView('project8', null, 12)}">
+            <h3>Laptop-Console Tutorials</h3>
+            <p>7-part interactive web guide with inline SVG diagrams and standalone installers for turning a dual-boot laptop into a living-room console with instant replay, TV wake, and phone control.</p>
+            <div class="proj-tags"><span>GitHub Pages</span><span>SVG</span><span>Bazzite &amp; Windows</span></div>
+            <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://aswinksanthosh.github.io/Tutorials/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open live guide &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View RemotePc project" onclick="switchView('project5', null, 9)" onkeydown="if(event.key==='Enter'){switchView('project5', null, 9)}">
             <h3>RemotePc</h3>
@@ -1374,7 +1386,7 @@
           <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
           <p style="color: var(--text-muted); line-height: 1.8;">A mobile-first French course with 60+ chapters. Tap any word to hear it and tick off topics as you learn. <strong>Your progress is saved online with your Google account</strong>, so it follows you to any phone or computer.</p>
           <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Key Features</h3>
-          <ul class="detail-list"><li><strong>Tap to hear:</strong> Any French word or sentence is spoken aloud (Web Speech API).</li><li><strong>Checklists:</strong> Per-topic progress saved on the device.</li><li><strong>Progress saved online:</strong> sign in with Google and your progress syncs across all your devices (Firebase Auth + Firestore).</li><li><strong>Installable:</strong> Home-screen app (PWA) with swipe navigation between chapters.</li><li><strong>Study tools:</strong> One-tap "Copy for Gemini" lesson plus study prompt, and A1/A2 cheat sheets.</li><li><strong>Private journal:</strong> Password-protected, encrypted journal page.</li></ul>
+          <ul class="detail-list"><li><strong>Tap to hear:</strong> Any French word or sentence is spoken aloud (Web Speech API).</li><li><strong>TEF/TCF Speaking Practice:</strong> Dedicated speaking-first roadmap with 1-tap Gemini Live prompts, bilingual EN/FR Phone TTS lectures, and spaced-recall drills.</li><li><strong>A1, A2 &amp; B1 Classes:</strong> 60+ chapters, B1 revision tables, offline-ready service worker, and per-topic checklists.</li><li><strong>Progress saved online:</strong> sign in with Google and your progress syncs across all your devices (Firebase Auth + Firestore).</li><li><strong>Installable:</strong> Home-screen app (PWA) with swipe navigation between chapters.</li><li><strong>Study tools:</strong> One-tap "Copy for Gemini" lesson plus study prompt, dictation &amp; flashcard Study Session, and A1/A2 cheat sheets.</li><li><strong>Private journal:</strong> Password-protected, encrypted journal page.</li></ul>
           <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
           <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span><span>Firebase Auth</span><span>Firestore</span><span>Web Speech API</span></div>
           <p style="margin-top: 2rem;"><a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener">Open the live app ↗</a></p><h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Screenshots</h3><div class="project-grid" style="margin-top: 1rem;"><div class="mini-card" style="padding: 1rem;"><img src="French/how-it-works.png" alt="How it works" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">How it works</p></div><div class="mini-card" style="padding: 1rem;"><img src="French/chapter.png" alt="Chapter page" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Chapter page</p></div><div class="mini-card" style="padding: 1rem;"><img src="French/study-plan.png" alt="Study planner" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Study planner</p></div></div>
@@ -1418,9 +1430,9 @@
 
           <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">In one minute</h3>
           <div class="vh-facts">
-            <div class="vh-fact"><b>What it is</b>A web page that runs on my laptop. I open it on my phone and get big, simple buttons.</div>
-            <div class="vh-fact"><b>Why I made it</b>I code from my phone, but my laptop does the heavy work: tests, videos and games. The Hub links the two.</div>
-            <div class="vh-fact"><b>How it is built</b>Plain Node.js with no extra packages, 550+ automated tests, written together with Claude Code.</div>
+            <div class="vh-fact"><b>What it is</b>A phone remote control panel for my laptop. The main purpose of Vibe Hub is using my phone as a control panel so I can avoid touching the laptop as much as possible.</div>
+            <div class="vh-fact"><b>Why I made it</b>I code and run tasks from my phone, while my laptop stays parked doing the heavy work: tests, videos and games. The phone acts like a remote control for everything.</div>
+            <div class="vh-fact"><b>How it is built</b>Plain Node.js with no extra packages, 550+ automated tests, Live AI Mind (/mind SSE + Windows Mind Notch + lifecycle hooks), Setup progress checklist, and Record timer — built with Claude Code &amp; Antigravity.</div>
           </div>
           <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
 
@@ -1492,6 +1504,42 @@
           <h3 style="font-size: 1.5rem; margin: 3rem 0 1rem;">Honest status</h3>
           <p style="color: var(--text-muted); line-height: 1.8;">I use it every day. The newest parts (Record, Controls and the normal recording) are still being tested on my own laptop, and the Hub is built for my own computers, so treat it as a working personal tool and a good example of how I build with AI, not as a polished product.</p>
           <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
+          <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-project7" class="page-view">
+      <section>
+        <h2 class="section-label">/ smart tv automation</h2>
+        <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">remotetv</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">Automatic Fire TV HDMI wake, volume, and hourly weather/sunset brightness controller for Windows &amp; Bazzite.</p>
+        <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">Controls a living-room TCL Fire TV over Wi-Fi ADB with zero cloud accounts. Detects when an HDMI cable is plugged into a Windows or Bazzite laptop, wakes the TV, switches to the right HDMI port, sets volume, and adjusts backlight automatically using live Open-Meteo cloud cover and local sunset times.</p>
+          <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/RemoteTv" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Key Features</h3>
+          <ul class="detail-list"><li><strong>Cross-OS HDMI Auto-Wake:</strong> Windows logon/hourly scheduled tasks (Setup-TV-Wake.cmd) and Linux/Bazzite systemd services (linux/tv-wake.sh).</li><li><strong>4-Tier Weather &amp; Sunset Brightness:</strong> Sunny (100%), Cloudy (60%), Overcast/Twilight (50%), and Night (30%) via Open-Meteo — only adjusts when the tier actually changes.</li><li><strong>Phone Remote over Tailscale:</strong> Plain Node.js with zero dependencies, QR pairing key, and unit tests via node:test.</li></ul>
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
+          <div class="tech-stack"><span>Node.js</span><span>ADB over Wi-Fi</span><span>PowerShell</span><span>Bash / systemd</span><span>Open-Meteo API</span><span>Tailscale</span></div>
+          <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-project8" class="page-view">
+      <section>
+        <h2 class="section-label">/ interactive guide</h2>
+        <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">tutorials</h1>
+        <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">7-part interactive web guide &amp; installers for turning a dual-boot laptop into a living-room console.</p>
+        <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
+          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
+          <p style="color: var(--text-muted); line-height: 1.8;">A single-page interactive guide hosted on GitHub Pages that documents my full dual-boot Windows + Bazzite living-room setup with inline SVG architecture diagrams, brightness charts, collapsible technical deep-dives, and standalone copy-paste installers.</p>
+          <p style="margin-top: 2rem;"><a class="live-btn" href="https://aswinksanthosh.github.io/Tutorials/" target="_blank" rel="noopener">Open live guide &#8599;</a> <a class="live-btn" href="https://github.com/Aswinksanthosh/Tutorials" target="_blank" rel="noopener" style="margin-left: .6rem;">View on GitHub &#8599;</a></p>
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">What's Covered</h3>
+          <ul class="detail-list"><li><strong>HDMI Screen Switching:</strong> Automatic Gaming Mode on TV vs. laptop screen at boot.</li><li><strong>Instant Replay &amp; Steam Clips:</strong> Auto-exporting clips to a single synced folder.</li><li><strong>TV Auto-Wake &amp; Phone Control:</strong> RemoteTv weather brightness, Vibe Hub, and RemotePc setup.</li></ul>
+          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
+          <div class="tech-stack"><span>HTML / CSS / JS</span><span>Inline SVG</span><span>GitHub Pages</span><span>Bash</span><span>PowerShell</span></div>
           <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
         </div>
       </section>
