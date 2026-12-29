@@ -875,7 +875,28 @@
     .proj-card { background: #fff; border: 1px solid #E2E8F0; border-radius: 20px; padding: 1.75rem; box-shadow: 0 6px 20px rgba(15,23,42,0.07); cursor: pointer; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; display: flex; flex-direction: column; }
     .proj-card:hover, .proj-card:focus-visible { transform: translateY(-4px); box-shadow: 0 14px 34px rgba(37,99,235,0.18); border-color: var(--secondary); outline: none; }
     .proj-card:active { transform: scale(0.985); }
-    .proj-card h3 { margin: 0 0 10px; font-size: 1.5rem; color: var(--text); }
+    .proj-card h3 { margin: 0 0 10px; font-size: 1.5rem; color: var(--text); display: flex; align-items: center; gap: 8px; }
+    .proj-thumb { width: 100%; height: 148px; border-radius: 14px; overflow: hidden; margin-bottom: 14px; background: linear-gradient(135deg, #0b1220, #1e293b);
+      display: grid; place-items: center; border: 1px solid rgba(148,163,184,.2); position: relative; }
+    .proj-thumb img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; transition: transform .35s cubic-bezier(.22,1,.36,1); }
+    .proj-card:hover .proj-thumb img { transform: scale(1.05); }
+    .proj-thumb-emoji { font-size: 2.6rem; letter-spacing: .12em; filter: drop-shadow(0 6px 14px rgba(56,189,248,.35)); transition: transform .3s; }
+    .proj-card:hover .proj-thumb-emoji { transform: scale(1.12) translateY(-2px); }
+
+    /* Live AI Slime Bot demo inside Vibe Hub Slide 4 */
+    .slime-demo { width: 100%; max-width: 560px; margin: 0 auto 1.4rem; }
+    .slime-pill { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 999px;
+      background: #0f172a; border: 1.5px solid #38bdf8; color: #f8fafc; font-weight: 700; font-size: .92rem;
+      box-shadow: 0 0 22px rgba(56,189,248,.42); transition: border-color .25s, box-shadow .25s; }
+    .slime-blob { width: 26px; height: 20px; border-radius: 50% 50% 42% 42% / 62% 62% 38% 38%; flex-shrink: 0;
+      background: radial-gradient(circle at 35% 30%, #7dd3fc, #0ea5e9 70%, #0369a1);
+      display: flex; align-items: center; justify-content: center; gap: 5px; animation: slimePop .5s ease-in-out infinite; }
+    .slime-blob i { width: 4px; height: 5px; border-radius: 99px; background: #020617; display: block; }
+    @keyframes slimePop { 0%,100% { transform: translateY(0) scale(1.08,.88); } 50% { transform: translateY(-4px) scale(.92,1.12); } }
+    .slime-todo-list { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .slime-todo-item { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px;
+      background: rgba(15,23,42,.06); border: 1px solid rgba(15,23,42,.1); font-weight: 600; color: var(--text); font-size: .92rem; }
+    .slime-todo-item.done { opacity: .55; text-decoration: line-through; }
     .proj-card p { margin: 0 0 16px; color: var(--text-muted); line-height: 1.6; }
     .proj-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
     .proj-tags span { font-size: 0.8rem; font-weight: 600; color: var(--secondary); background: #EFF6FF; border-radius: 100px; padding: 5px 12px; }
@@ -1126,49 +1147,57 @@
         <p class="section-hint">Tap a project to see the details.</p>
         <div class="project-grid">
           <article class="proj-card" role="link" tabindex="0" aria-label="View Vibe Hub project" onclick="switchView('project6', null, 10)" onkeydown="if(event.key==='Enter'){switchView('project6', null, 10)}">
-            <h3>Vibe Hub</h3>
+            <div class="proj-thumb"><img src="VibeHub/hub-projects.png" alt="Vibe Hub preview" loading="lazy"></div>
+            <h3>📱 Vibe Hub</h3>
             <p>Remote control for coding from my phone — run commands &amp; copy output in one tap, update and restart all GitHub projects in one button, and track To-Do tasks in Live Mind.</p>
             <div class="proj-tags"><span>Node.js</span><span>Tailscale</span><span>Live Mind</span><span>AI-built</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/vibe-hub" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View French Class Notes project" onclick="switchView('project4', null, 8)" onkeydown="if(event.key==='Enter'){switchView('project4', null, 8)}">
-            <h3>French Class Notes</h3>
+            <div class="proj-thumb"><img src="French/chapter.png" alt="French Class Notes preview" loading="lazy"></div>
+            <h3>🇫🇷 French Class Notes</h3>
             <p>Mobile-first A1/A2/B1 French study site with tap-to-hear, TEF/TCF Speaking Practice (Gemini Live drills + bilingual Phone TTS), offline PWA mode, and Google cloud sync.</p>
             <div class="proj-tags"><span>PWA</span><span>Firebase</span><span>Web Speech</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open live app &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View RemoteTv project" onclick="switchView('project7', null, 11)" onkeydown="if(event.key==='Enter'){switchView('project7', null, 11)}">
-            <h3>RemoteTv</h3>
+            <div class="proj-thumb"><span class="proj-thumb-emoji">📺 ☀️ 🌙</span></div>
+            <h3>📺 RemoteTv</h3>
             <p>Automatic Fire TV controller over Wi-Fi ADB for Windows &amp; Bazzite: HDMI auto-wake, input switch, volume control, and hourly Open-Meteo weather &amp; sunset brightness tiers.</p>
             <div class="proj-tags"><span>Node.js</span><span>ADB</span><span>Windows &amp; Linux</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/RemoteTv" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View Tutorials project" onclick="switchView('project8', null, 12)" onkeydown="if(event.key==='Enter'){switchView('project8', null, 12)}">
-            <h3>Laptop-Console Tutorials</h3>
+            <div class="proj-thumb"><span class="proj-thumb-emoji">💻 ➔ 🎮</span></div>
+            <h3>🎮 Laptop-Console Tutorials</h3>
             <p>7-part interactive web guide with inline SVG diagrams and standalone installers for turning a dual-boot laptop into a living-room console with instant replay, TV wake, and phone control.</p>
             <div class="proj-tags"><span>GitHub Pages</span><span>SVG</span><span>Bazzite &amp; Windows</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://aswinksanthosh.github.io/Tutorials/" target="_blank" rel="noopener" onclick="event.stopPropagation()">Open live guide &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View RemotePc project" onclick="switchView('project5', null, 9)" onkeydown="if(event.key==='Enter'){switchView('project5', null, 9)}">
-            <h3>RemotePc</h3>
+            <div class="proj-thumb"><img src="RemotePc/phone-home.png" alt="RemotePc preview" loading="lazy"></div>
+            <h3>🖥️ RemotePc</h3>
             <p>Control your Windows PC from your phone: lock it, change the volume, open apps or start a Steam game. Private, no cloud.</p>
             <div class="proj-tags"><span>Node.js</span><span>Tailscale</span><span>PWA</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span><a class="live-btn" href="https://github.com/Aswinksanthosh/RemotePc" target="_blank" rel="noopener" onclick="event.stopPropagation()">View on GitHub &#8599;</a></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View n8n Auto-Scheduler project" onclick="switchView('project1', null, 5)" onkeydown="if(event.key==='Enter'){switchView('project1', null, 5)}">
-            <h3>n8n Auto-Scheduler</h3>
+            <div class="proj-thumb"><img src="n8n/after.png" alt="n8n Auto-Scheduler preview" loading="lazy"></div>
+            <h3>📅 n8n Auto-Scheduler</h3>
             <p>Calendar automation: turns all-day tasks into timed events using your rules. Full technical deep-dive inside.</p>
             <div class="proj-tags"><span>n8n</span><span>Python</span><span>PostgreSQL</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View BudgetBuddy project" onclick="switchView('project2', null, 6)" onkeydown="if(event.key==='Enter'){switchView('project2', null, 6)}">
-            <h3>BudgetBuddy</h3>
+            <div class="proj-thumb"><img src="Budget/a1.png" alt="BudgetBuddy preview" loading="lazy"></div>
+            <h3>🏨 BudgetBuddy</h3>
             <p>Django hostel booking platform with dynamic pricing and an admin dashboard.</p>
             <div class="proj-tags"><span>Django</span><span>PostgreSQL</span><span>Stripe</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span></div>
           </article>
           <article class="proj-card" role="link" tabindex="0" aria-label="View CultureScreener project" onclick="switchView('project3', null, 7)" onkeydown="if(event.key==='Enter'){switchView('project3', null, 7)}">
-            <h3>CultureScreener</h3>
+            <div class="proj-thumb"><span class="proj-thumb-emoji">🧩 📊</span></div>
+            <h3>🧩 CultureScreener</h3>
             <p>HR screening platform for OrgFitech Inc. (NDA). Agile capstone.</p>
             <div class="proj-tags"><span>WordPress</span><span>PHP</span><span>MySQL</span></div>
             <div class="proj-actions"><span class="view-btn">View project &rarr;</span></div>
@@ -1620,11 +1649,22 @@
           <!-- SLIDE 4: LIVE MIND TO-DO -->
           <article class="vh-slide" data-slide="4">
             <div class="vh-slide-top"><span class="vh-kicker">/ live mind</span><span class="vh-num">04 / 05</span></div>
-            <h2 class="vh-title">Live Mind.<br>Your To-Do tasks, live.</h2>
-            <p class="vh-slide-hero">Stores your To-Do tasks locally and keeps them visible on your phone.</p>
+            <h2 class="vh-title">Live Mind.<br>One-line AI Slime + To-Do.</h2>
+            <p class="vh-slide-hero">A glowing AI Slime Bot on top reacts to every status while your To-Do list stays clean below.</p>
+            <div class="slime-demo">
+              <div class="slime-pill" id="slimeDemoPill">
+                <span class="slime-blob" id="slimeDemoBlob"><i></i><i></i></span>
+                <span id="slimeDemoEmoji">🤔</span>
+                <span id="slimeDemoText">Thinking — checking repo status...</span>
+              </div>
+              <div class="slime-todo-list">
+                <div class="slime-todo-item">⬜ Try OpenChatCut video editor</div>
+                <div class="slime-todo-item">⬜ Test top 5 content skills</div>
+                <div class="slime-todo-item done">✅ Live AI Mind synced</div>
+              </div>
+            </div>
             <div class="vh-tour">
               <figure><img src="VibeHub/hub-repos.png" alt="Tasks and Repos" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>To-Do &amp; Repos.</b> Synced locally, no cloud.</figcaption></figure>
-              <figure><img src="VibeHub/hub-links.png" alt="Quick Links" loading="lazy" onclick="openLightbox(this.src, this.alt)"><figcaption><b>Quick Links.</b> Jump straight to your tools.</figcaption></figure>
             </div>
           </article>
 
@@ -2134,6 +2174,30 @@ Avoid: team sync</pre>
         }, { threshold: 0.35 });
         stageIO.observe(stage);
       });
+
+      // Live AI Slime Bot demo cycle in Vibe Hub Slide 4
+      const sPill = document.getElementById('slimeDemoPill');
+      const sBlob = document.getElementById('slimeDemoBlob');
+      const sEmoji = document.getElementById('slimeDemoEmoji');
+      const sText = document.getElementById('slimeDemoText');
+      if (sPill && sBlob && sEmoji && sText) {
+        const states = [
+          ['🤔', 'Thinking — planning next step...', '#a855f7', 'radial-gradient(circle at 35% 30%, #e9d5ff, #a855f7 70%, #6b21a8)'],
+          ['⚡', 'Coding — updating portfolio...', '#10b981', 'radial-gradient(circle at 35% 30%, #a7f3d0, #10b981 70%, #047857)'],
+          ['🧪', 'Testing — 550+ tests passing...', '#f59e0b', 'radial-gradient(circle at 35% 30%, #fef08a, #f59e0b 70%, #b45309)'],
+          ['✨', 'Ready — waiting for you', '#38bdf8', 'radial-gradient(circle at 35% 30%, #7dd3fc, #0ea5e9 70%, #0369a1)']
+        ];
+        let si = 0;
+        setInterval(() => {
+          si = (si + 1) % states.length;
+          const [em, tx, col, bg] = states[si];
+          sEmoji.textContent = em;
+          sText.textContent = tx;
+          sPill.style.borderColor = col;
+          sPill.style.boxShadow = `0 0 22px ${col}66`;
+          sBlob.style.background = bg;
+        }, 1800);
+      }
     })();
   </script>
 </body>
