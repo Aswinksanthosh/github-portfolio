@@ -1678,54 +1678,69 @@
       </section>
     </div>
 
+    <!-- PROJECT 5: RemotePc (Editorial 4-Slide Deck + Live Embedded RemotePc-preview.html) -->
     <div id="view-project5" class="page-view">
-      <section>
-        <h2 class="section-label">/ remote control</h2>
-        <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">remotepc</h1>
-        <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">Control your Windows PC from your phone. Private, no cloud, no subscription.</p>
-        <div class="stage-3d" data-demo="remotepc">
-          <div class="stage-3d-row">
-            <div class="phone-3d">
-              <div class="phone-notch"></div>
-              <div class="phone-screen">
-                <div class="phone-hdr">RemotePc</div>
-                <button type="button" class="phone-btn" data-act="lock"><span>Lock PC</span><span>🔒</span></button>
-                <button type="button" class="phone-btn" data-act="steam"><span>Steam</span><span>🎮</span></button>
-                <button type="button" class="phone-btn" data-act="vol"><span>Volume +</span><span>🔊</span></button>
-              </div>
-            </div>
-            <div class="beam-3d"><span class="beam-tag">192-bit key</span></div>
-            <div class="laptop-3d">
-              <div class="laptop-lid">
-                <div class="laptop-screen">
-                  <div class="laptop-bar"><i></i><i></i><i></i></div>
-                  <div>
-                    <div class="laptop-status" data-out-title>Windows PC · Online</div>
-                    <div class="laptop-sub" data-out-sub>Tap a button on the phone to send a fixed action.</div>
-                  </div>
+      <section style="max-width: 1120px; padding-top: 90px; padding-bottom: 110px;">
+        <div class="vh-deck" id="rpcDeck">
+
+          <!-- SLIDE 1: HERO + LIVE EMBEDDED PREVIEW -->
+          <article class="vh-slide in-view" data-slide="1">
+            <div class="vh-slide-top"><span class="vh-kicker">/ remotepc</span><span class="vh-num">01 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">Control your<br>Windows PC<br>from your phone.</h2>
+                <p class="vh-slide-hero">Lock, volume, apps, Bluetooth, and Steam games over Tailscale — private, zero cloud, zero subscription.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:1.2rem;">
+                  <a class="live-btn" href="https://aswinksanthosh.github.io/RemotePc/RemotePc-preview.html" target="_blank" rel="noopener">Open live preview &#8599;</a>
+                  <a class="live-btn" href="https://github.com/Aswinksanthosh/RemotePc" target="_blank" rel="noopener">View on GitHub &#8599;</a>
                 </div>
               </div>
-              <div class="laptop-base"></div>
+              <div>
+                <h3 class="vh-sim-hint" style="margin: 0 0 14px; font-size: 1.35rem;">Try the live preview &middot; Click me &darr;</h3>
+                <div class="vh-phone-frame" style="width: min(100%, 390px); padding: 10px; border-color: rgba(255,79,163,.5);">
+                  <iframe src="https://aswinksanthosh.github.io/RemotePc/RemotePc-preview.html" title="RemotePc Live Interactive Preview" loading="lazy" style="width:100%;height:620px;border:0;border-radius:20px;background:#0b0f19;display:block;"></iframe>
+                </div>
+              </div>
             </div>
-          </div>
-          <div class="stage-caption"><b>Interactive 3D Demo:</b> Press a button on the phone to control the Windows PC.</div>
-        </div>
-        <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
-          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
-          <p style="color: var(--text-muted); line-height: 1.8;">A phone web app and a one-tap installer for your Windows PC. Lock it, change the volume, open apps or start a Steam game from your phone. It runs on your own PC and talks to your phone over a private link.</p>
-          <p style="margin-top: 2rem;"><a class="live-btn" href="https://github.com/Aswinksanthosh/RemotePc" target="_blank" rel="noopener">View on GitHub &#8599;</a></p>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Key Features</h3>
-          <ul class="detail-list"><li><strong>Power menu:</strong> lock, screen off, sleep, restart or shut down. Risky buttons need a hold or a confirmation.</li><li><strong>Steam:</strong> open Steam or Big Picture, pick an installed game, start it or close it.</li><li><strong>Media and apps:</strong> play/pause, volume, audio output, Bluetooth headphones, open apps, and your own custom buttons.</li><li><strong>Easy setup:</strong> a one-line installer, QR code pairing, then add it to your phone home screen (PWA). A guide covers waking a PC that is off.</li><li><strong>Update and Fix-It:</strong> one-tap updates and a built-in tool that checks and explains problems.</li></ul>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Security</h3>
-          <ul class="detail-list"><li><strong>Private network only:</strong> your phone reaches the PC through Tailscale. Connections from other devices are refused. Nothing is opened to the internet.</li><li><strong>No password to leak:</strong> each phone holds a random 192-bit key. The PC stores only a fingerprint, and you can forget any phone.</li><li><strong>Fixed actions only:</strong> the phone can press buttons from a set list. It cannot run commands or read files.</li></ul>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
-          <div class="tech-stack"><span>Node.js (no dependencies)</span><span>PowerShell installer</span><span>Tailscale</span><span>PWA</span><span>node:test</span><span>GitHub Actions</span></div>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Quality</h3>
-          <ul class="detail-list"><li>Automated tests run on Windows and Linux (Node 20 and 22) with GitHub Actions.</li></ul>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Screenshots</h3>
-          <div class="project-grid" style="margin-top: 1rem;"><div class="mini-card" style="padding: 1rem;"><img src="RemotePc/phone-home.png" alt="Power, Lock and Steam" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Power, Lock and Steam</p></div><div class="mini-card" style="padding: 1rem;"><img src="RemotePc/phone-more.png" alt="Media, apps and custom buttons" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Media, apps and custom buttons</p></div></div>
-          <p style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.95rem;">Screenshots use demo data. Parts of the remote started from the MIT-licensed Jarvis project by Aditya Dewaskar (credited in the README).</p>
-          <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+          </article>
+
+          <!-- SLIDE 2: POWER, LOCK & STEAM -->
+          <article class="vh-slide" data-slide="2">
+            <div class="vh-slide-top"><span class="vh-kicker">/ power &amp; steam</span><span class="vh-num">02 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">Power, Lock<br>&amp; Steam.<br>One tap.</h2>
+                <p class="vh-slide-hero">Lock, screen off, sleep, or launch Steam Big Picture and installed games from your couch.</p>
+              </div>
+              <div class="vh-phone-frame"><img src="RemotePc/phone-home.png" alt="Power, Lock and Steam" loading="lazy" onclick="openLightbox(this.src, this.alt)"></div>
+            </div>
+          </article>
+
+          <!-- SLIDE 3: MEDIA, APPS & SECURITY -->
+          <article class="vh-slide" data-slide="3">
+            <div class="vh-slide-top"><span class="vh-kicker">/ private by design</span><span class="vh-num">03 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">Zero cloud.<br>192-bit pairing<br>keys.</h2>
+                <p class="vh-slide-hero">Tailscale-only network, fixed action buttons, one-line PowerShell installer, and QR code phone pairing.</p>
+              </div>
+              <div class="vh-phone-frame"><img src="RemotePc/phone-more.png" alt="Media, apps and custom buttons" loading="lazy" onclick="openLightbox(this.src, this.alt)"></div>
+            </div>
+          </article>
+
+          <!-- SLIDE 4: STACK & QUALITY -->
+          <article class="vh-slide" data-slide="4">
+            <div class="vh-slide-top"><span class="vh-kicker">/ stack &amp; tests</span><span class="vh-num">04 / 04</span></div>
+            <h2 class="vh-title">Zero dependencies.<br>Tested on Windows &amp; Linux.</h2>
+            <p class="vh-slide-hero">Plain Node.js with automated GitHub Actions tests. Parts started from the MIT-licensed Jarvis project by Aditya Dewaskar.</p>
+            <div class="tech-stack" style="margin-bottom: 1.8rem;"><span>Node.js (zero deps)</span><span>PowerShell</span><span>Tailscale</span><span>PWA</span><span>node:test</span><span>GitHub Actions</span></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+              <a class="live-btn" href="https://aswinksanthosh.github.io/RemotePc/RemotePc-preview.html" target="_blank" rel="noopener">Open live preview &#8599;</a>
+              <a class="live-btn" href="https://github.com/Aswinksanthosh/RemotePc" target="_blank" rel="noopener">View on GitHub &#8599;</a>
+              <a class="back-btn" style="margin: 0;" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+            </div>
+          </article>
+
         </div>
       </section>
     </div>
@@ -2361,7 +2376,7 @@ Avoid: team sync</pre>
 
       // Interactive French Tap-to-Hear Demo (#view-project4) + slide reveal for #frDeck
       (() => {
-        const frSlides = document.querySelectorAll('#frDeck .vh-slide');
+        const frSlides = document.querySelectorAll('#frDeck .vh-slide, #rpcDeck .vh-slide');
         if (frSlides.length) {
           const fio = new IntersectionObserver((entries) => {
             entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in-view'); });
