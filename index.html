@@ -946,6 +946,88 @@
       .vh-slide { min-height: auto; padding: 1.5rem 1.2rem; border-radius: 24px; }
       .vh-deck-nav { right: 12px; bottom: 14px; }
     }
+
+    /* ===== Unified 3D Scroll-Reveal & 3D Hardware Stages ===== */
+    .reveal-3d { opacity: 0; transform: perspective(1100px) rotateX(9deg) translateY(30px) scale(.97); transform-origin: center top;
+      transition: opacity .65s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); will-change: transform, opacity; }
+    .reveal-3d.in-view { opacity: 1; transform: perspective(1100px) rotateX(0deg) translateY(0) scale(1); }
+
+    .stage-3d { position: relative; margin: 1.6rem 0 1.8rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 26px;
+      background: radial-gradient(circle at 20% 20%, rgba(14,165,233,.14), transparent 55%),
+                  radial-gradient(circle at 80% 80%, rgba(37,99,235,.14), transparent 55%),
+                  linear-gradient(135deg, #0b1220 0%, #0f172a 60%, #13213c 100%);
+      border: 1px solid rgba(56,189,248,.24); box-shadow: 0 22px 50px rgba(2,6,23,.32), inset 0 1px 0 rgba(255,255,255,.08);
+      color: #e2e8f0; overflow: hidden; perspective: 1200px; }
+    .stage-3d-row { display: flex; align-items: center; justify-content: center; gap: clamp(1rem, 3.5vw, 2.6rem); flex-wrap: wrap;
+      transform-style: preserve-3d; padding: .6rem 0; }
+    .stage-caption { text-align: center; margin-top: 1rem; font-size: .86rem; color: #94a3b8; letter-spacing: .04em; }
+    .stage-caption b { color: #38bdf8; }
+
+    /* 3D Phone */
+    .phone-3d { width: 158px; background: linear-gradient(160deg, #1e293b, #0f172a); border-radius: 26px; padding: 10px 9px 12px;
+      border: 2px solid rgba(148,163,184,.32); box-shadow: -14px 18px 34px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.08);
+      transform: rotateY(18deg) rotateX(8deg) rotateZ(-2deg); transition: transform .5s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; }
+    .stage-3d:hover .phone-3d, .stage-3d.active-3d .phone-3d { transform: rotateY(10deg) rotateX(4deg) rotateZ(0deg) translateY(-4px); }
+    .phone-notch { width: 46px; height: 6px; border-radius: 99px; background: #020617; margin: 0 auto 8px; }
+    .phone-screen { background: #020617; border-radius: 18px; padding: 10px 8px; display: flex; flex-direction: column; gap: 7px; border: 1px solid rgba(56,189,248,.18); }
+    .phone-hdr { font-size: .62rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #38bdf8; text-align: center; }
+    .phone-btn { position: relative; border: 1px solid rgba(56,189,248,.28); background: rgba(30,41,59,.85); color: #f8fafc;
+      border-radius: 10px; padding: 7px 8px; font-size: .7rem; font-weight: 700; cursor: pointer; text-align: left;
+      display: flex; align-items: center; justify-content: space-between; transition: transform .16s, background .2s, border-color .2s, box-shadow .2s; }
+    .phone-btn:hover { border-color: #38bdf8; background: rgba(14,165,233,.22); }
+    .phone-btn.pressed { transform: scale(.92) translateZ(-6px); background: linear-gradient(90deg, #0ea5e9, #2563eb);
+      border-color: #7dd3fc; box-shadow: 0 0 18px rgba(56,189,248,.65); }
+    .phone-btn.pressed::after { content: ''; position: absolute; inset: -4px; border-radius: 12px; border: 2px solid #38bdf8;
+      animation: btnRipple .6s ease-out forwards; pointer-events: none; }
+    @keyframes btnRipple { from { opacity: .9; transform: scale(.96); } to { opacity: 0; transform: scale(1.18); } }
+
+    /* Signal Beam */
+    .beam-3d { position: relative; width: 78px; height: 4px; border-radius: 99px; background: rgba(56,189,248,.18); overflow: visible; flex-shrink: 0; }
+    .beam-3d::before { content: ''; position: absolute; top: -3px; left: 0; width: 18px; height: 10px; border-radius: 99px;
+      background: radial-gradient(circle, #7dd3fc 0%, #0ea5e9 65%, transparent 100%); box-shadow: 0 0 16px #38bdf8;
+      opacity: 0; }
+    .stage-3d.pulsing .beam-3d::before { animation: beamShoot .75s cubic-bezier(.22,1,.36,1) forwards; }
+    .beam-tag { position: absolute; top: -22px; left: 50%; transform: translateX(-50%); font-size: .62rem; font-weight: 700;
+      letter-spacing: .08em; text-transform: uppercase; color: #7dd3fc; white-space: nowrap; opacity: .85; }
+    @keyframes beamShoot { 0% { left: 0; opacity: 0; } 20% { opacity: 1; } 100% { left: calc(100% - 14px); opacity: 0; } }
+
+    /* 3D Laptop */
+    .laptop-3d { width: 250px; transform: rotateY(-16deg) rotateX(6deg); transition: transform .5s cubic-bezier(.22,1,.36,1); transform-style: preserve-3d; }
+    .stage-3d:hover .laptop-3d, .stage-3d.active-3d .laptop-3d { transform: rotateY(-9deg) rotateX(3deg) translateY(-4px); }
+    .laptop-lid { background: linear-gradient(155deg, #1e293b, #0f172a); border-radius: 14px 14px 4px 4px; padding: 9px;
+      border: 2px solid rgba(148,163,184,.3); box-shadow: 14px 16px 34px rgba(0,0,0,.55); }
+    .laptop-screen { background: #020617; border-radius: 8px; padding: 12px; min-height: 118px; display: flex; flex-direction: column;
+      justify-content: space-between; border: 1px solid rgba(56,189,248,.22); transition: box-shadow .35s, border-color .35s; }
+    .stage-3d.pulsing .laptop-screen { border-color: #38bdf8; box-shadow: 0 0 24px rgba(56,189,248,.38); }
+    .laptop-bar { display: flex; gap: 5px; align-items: center; margin-bottom: 8px; }
+    .laptop-bar i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; background: #475569; }
+    .laptop-bar i:first-child { background: #ef4444; } .laptop-bar i:nth-child(2) { background: #f59e0b; } .laptop-bar i:nth-child(3) { background: #22c55e; }
+    .laptop-status { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .78rem; color: #38bdf8; font-weight: 700; }
+    .laptop-sub { font-size: .72rem; color: #94a3b8; margin-top: 4px; line-height: 1.4; }
+    .laptop-base { height: 11px; margin: 0 -14px; background: linear-gradient(180deg, #94a3b8, #475569); border-radius: 2px 2px 10px 10px;
+      box-shadow: 0 12px 22px rgba(0,0,0,.45); }
+
+    /* 3D Remote & TV */
+    .remote-3d { width: 118px; background: linear-gradient(165deg, #27272a, #09090b); border-radius: 22px; padding: 12px 10px;
+      border: 2px solid rgba(161,161,170,.3); box-shadow: -12px 18px 30px rgba(0,0,0,.55);
+      transform: rotateY(20deg) rotateX(10deg); transition: transform .5s; display: flex; flex-direction: column; gap: 7px; }
+    .stage-3d:hover .remote-3d { transform: rotateY(10deg) rotateX(5deg) translateY(-4px); }
+    .tv-3d { width: 256px; transform: rotateY(-14deg) rotateX(4deg); transition: transform .5s; }
+    .stage-3d:hover .tv-3d { transform: rotateY(-7deg) rotateX(2deg) translateY(-4px); }
+    .tv-frame { background: #09090b; border: 3px solid #334155; border-radius: 12px; padding: 14px; min-height: 132px;
+      display: flex; flex-direction: column; justify-content: space-between; box-shadow: 14px 18px 34px rgba(0,0,0,.6); transition: filter .4s, border-color .4s; }
+    .tv-stand { width: 84px; height: 8px; margin: 6px auto 0; background: #475569; border-radius: 99px; }
+
+    @media (max-width: 640px) {
+      .beam-3d { width: 4px; height: 34px; }
+      .beam-tag { top: 50%; left: 16px; transform: translateY(-50%); }
+      .stage-3d-row { flex-direction: column; gap: 1rem; }
+      .phone-3d, .laptop-3d, .remote-3d, .tv-3d { transform: none !important; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-3d, .vh-slide { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .beam-3d::before, .phone-btn.pressed::after { animation: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -1427,6 +1509,33 @@
         <h2 class="section-label">/ remote control</h2>
         <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">remotepc</h1>
         <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">Control your Windows PC from your phone. Private, no cloud, no subscription.</p>
+        <div class="stage-3d" data-demo="remotepc">
+          <div class="stage-3d-row">
+            <div class="phone-3d">
+              <div class="phone-notch"></div>
+              <div class="phone-screen">
+                <div class="phone-hdr">RemotePc</div>
+                <button type="button" class="phone-btn" data-act="lock"><span>Lock PC</span><span>🔒</span></button>
+                <button type="button" class="phone-btn" data-act="steam"><span>Steam</span><span>🎮</span></button>
+                <button type="button" class="phone-btn" data-act="vol"><span>Volume +</span><span>🔊</span></button>
+              </div>
+            </div>
+            <div class="beam-3d"><span class="beam-tag">192-bit key</span></div>
+            <div class="laptop-3d">
+              <div class="laptop-lid">
+                <div class="laptop-screen">
+                  <div class="laptop-bar"><i></i><i></i><i></i></div>
+                  <div>
+                    <div class="laptop-status" data-out-title>Windows PC · Online</div>
+                    <div class="laptop-sub" data-out-sub>Tap a button on the phone to send a fixed action.</div>
+                  </div>
+                </div>
+              </div>
+              <div class="laptop-base"></div>
+            </div>
+          </div>
+          <div class="stage-caption"><b>Interactive 3D Demo:</b> Press a button on the phone to control the Windows PC.</div>
+        </div>
         <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
           <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
           <p style="color: var(--text-muted); line-height: 1.8;">A phone web app and a one-tap installer for your Windows PC. Lock it, change the volume, open apps or start a Steam game from your phone. It runs on your own PC and talks to your phone over a private link.</p>
@@ -1457,6 +1566,33 @@
             <div class="vh-slide-top"><span class="vh-kicker">/ phone remote control</span><span class="vh-num">01 / 07</span></div>
             <h2 class="vh-title">Vibe Hub: your phone is the remote control.</h2>
             <p class="vh-slide-hero">The main purpose of Vibe Hub is using my phone as a control panel so I can <strong>avoid touching the laptop as much as possible</strong> — pulling code, recording gameplay, checking Live AI Mind, and controlling power over Tailscale.</p>
+            <div class="stage-3d" data-demo="vibehub">
+              <div class="stage-3d-row">
+                <div class="phone-3d">
+                  <div class="phone-notch"></div>
+                  <div class="phone-screen">
+                    <div class="phone-hdr">Vibe Hub · Phone</div>
+                    <button type="button" class="phone-btn" data-act="pull"><span>Pull Code</span><span>⚡</span></button>
+                    <button type="button" class="phone-btn" data-act="clip"><span>Save Clip</span><span>🎬</span></button>
+                    <button type="button" class="phone-btn" data-act="mind"><span>AI Mind</span><span>🧠</span></button>
+                  </div>
+                </div>
+                <div class="beam-3d"><span class="beam-tag">Tailscale</span></div>
+                <div class="laptop-3d">
+                  <div class="laptop-lid">
+                    <div class="laptop-screen">
+                      <div class="laptop-bar"><i></i><i></i><i></i></div>
+                      <div>
+                        <div class="laptop-status" data-out-title>✓ Ready on Tailscale</div>
+                        <div class="laptop-sub" data-out-sub>Tap a button on the 3D phone to watch the laptop react.</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="laptop-base"></div>
+                </div>
+              </div>
+              <div class="stage-caption"><b>Interactive 3D Demo:</b> Tap any phone button (or scroll) to trigger the laptop over Tailscale.</div>
+            </div>
             <div class="vh-facts">
               <div class="vh-fact"><b>Phone-First Control</b>Every daily laptop action is one big button on my phone. The laptop stays parked doing the heavy work.</div>
               <div class="vh-fact"><b>Zero Cloud, Zero Bloat</b>Plain Node.js with zero external npm packages, 550+ automated tests, private over Tailscale.</div>
@@ -1563,6 +1699,28 @@
         <h2 class="section-label">/ smart tv automation</h2>
         <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">remotetv</h1>
         <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">Automatic Fire TV HDMI wake, volume, and hourly weather/sunset brightness controller for Windows &amp; Bazzite.</p>
+        <div class="stage-3d" data-demo="remotetv">
+          <div class="stage-3d-row">
+            <div class="remote-3d">
+              <div class="phone-hdr">Fire TV ADB</div>
+              <button type="button" class="phone-btn" data-act="hdmi"><span>HDMI 2</span><span>📺</span></button>
+              <button type="button" class="phone-btn" data-act="sunny"><span>Sunny</span><span>☀️</span></button>
+              <button type="button" class="phone-btn" data-act="night"><span>Night</span><span>🌙</span></button>
+            </div>
+            <div class="beam-3d"><span class="beam-tag">Wi-Fi ADB</span></div>
+            <div class="tv-3d">
+              <div class="tv-frame" data-tv-frame>
+                <div class="phone-hdr" style="text-align:left;">TCL Fire TV · Living Room</div>
+                <div>
+                  <div class="laptop-status" data-out-title>📺 HDMI 2 · Awake</div>
+                  <div class="laptop-sub" data-out-sub>Open-Meteo weather &amp; sunset brightness active.</div>
+                </div>
+              </div>
+              <div class="tv-stand"></div>
+            </div>
+          </div>
+          <div class="stage-caption"><b>Interactive 3D Demo:</b> Tap the remote to wake HDMI or switch weather brightness tiers.</div>
+        </div>
         <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
           <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
           <p style="color: var(--text-muted); line-height: 1.8;">Controls a living-room TCL Fire TV over Wi-Fi ADB with zero cloud accounts. Detects when an HDMI cable is plugged into a Windows or Bazzite laptop, wakes the TV, switches to the right HDMI port, sets volume, and adjusts backlight automatically using live Open-Meteo cloud cover and local sunset times.</p>
@@ -1940,6 +2098,87 @@ Avoid: team sync</pre>
       };
       document.getElementById('vhPrev')?.addEventListener('click', () => go(cur - 1));
       document.getElementById('vhNext')?.addEventListener('click', () => go(cur + 1));
+    })();
+
+    // Unified 3D scroll-reveal for all project cards & repo sections + Interactive 3D Hardware Stages
+    (() => {
+      const revealTargets = document.querySelectorAll(
+        '#projects .proj-card, .page-view:not(#view-home):not(#view-project6) .glass-card, .page-view:not(#view-home) .stage-3d, .page-view:not(#view-home) .pitch-banner, .page-view:not(#view-home) .flow-card, .page-view:not(#view-home) .photo-item, .page-view:not(#view-home) .engine-card'
+      );
+      revealTargets.forEach((el) => el.classList.add('reveal-3d'));
+      const revIO = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('in-view');
+        });
+      }, { threshold: 0.12 });
+      revealTargets.forEach((el) => revIO.observe(el));
+
+      const demos = {
+        vibehub: {
+          pull: ['⚡ git pull --ff-only', 'Pulled main & restarted Vibe Hub on laptop (0.4s)'],
+          clip: ['🎬 Replay Saved (30s)', 'Instant replay clip written to local Videos/Clips'],
+          mind: ['🧠 AI Mind · Ready', 'Hooks synced live to /mind & Windows Mind Notch']
+        },
+        remotepc: {
+          lock: ['🔒 PC Locked', 'Windows session locked instantly over Tailscale'],
+          steam: ['🎮 Steam Big Picture', 'Launched Big Picture Mode on living-room TV'],
+          vol: ['🔊 Volume → 75%', 'System audio adjusted via fixed button action']
+        },
+        remotetv: {
+          hdmi: ['📺 HDMI 2 · Awake', 'Fire TV woken over Wi-Fi ADB & switched to laptop'],
+          sunny: ['☀️ Sunny Tier · 100%', 'Open-Meteo clear sky — backlight set to 100%'],
+          night: ['🌙 Night Tier · 30%', 'Past sunset — backlight dimmed gently to 30%']
+        }
+      };
+
+      document.querySelectorAll('.stage-3d[data-demo]').forEach((stage) => {
+        const key = stage.getAttribute('data-demo');
+        const map = demos[key];
+        if (!map) return;
+        const btns = Array.from(stage.querySelectorAll('.phone-btn[data-act]'));
+        const outTitle = stage.querySelector('[data-out-title]');
+        const outSub = stage.querySelector('[data-out-sub]');
+        const tvFrame = stage.querySelector('[data-tv-frame]');
+        let idx = 0;
+
+        const trigger = (btn) => {
+          const act = btn.getAttribute('data-act');
+          const info = map[act];
+          if (!info) return;
+          btns.forEach((b) => b.classList.remove('pressed'));
+          btn.classList.add('pressed');
+          stage.classList.remove('pulsing');
+          void stage.offsetWidth;
+          stage.classList.add('pulsing');
+          setTimeout(() => {
+            if (outTitle) outTitle.textContent = info[0];
+            if (outSub) outSub.textContent = info[1];
+            if (tvFrame) {
+              tvFrame.style.filter = act === 'night' ? 'brightness(0.68)' : 'brightness(1)';
+              tvFrame.style.borderColor = act === 'sunny' ? '#f59e0b' : '#38bdf8';
+            }
+          }, 260);
+        };
+
+        btns.forEach((btn, i) => btn.addEventListener('click', () => { idx = i; trigger(btn); }));
+
+        let timer = null;
+        const stageIO = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              stage.classList.add('active-3d');
+              if (!timer) {
+                trigger(btns[idx % btns.length]);
+                timer = setInterval(() => { idx = (idx + 1) % btns.length; trigger(btns[idx]); }, 2800);
+              }
+            } else if (timer) {
+              clearInterval(timer); timer = null;
+              stage.classList.remove('active-3d');
+            }
+          });
+        }, { threshold: 0.35 });
+        stageIO.observe(stage);
+      });
     })();
   </script>
 </body>
