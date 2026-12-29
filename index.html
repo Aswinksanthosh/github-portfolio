@@ -1594,21 +1594,86 @@
       </section>
     </div>
 
-    <!-- PROJECT 4: French Class Notes -->
+    <!-- PROJECT 4: French Class Notes (Editorial 4-Slide Deck + Interactive Tap-to-Hear Demo) -->
     <div id="view-project4" class="page-view">
-      <section>
-        <h2 class="section-label">/ learning site</h2>
-        <h1 class="name-highlight" style="font-size: 4.5rem; text-transform: lowercase;">french class notes</h1>
-        <p style="font-size: 1.2rem; color: var(--text-muted); margin-top: 1.5rem;">Mobile-first A1/A2 French learning site &mdash; personal project built from my phone, 2025 to present.</p>
-        <div class="glass-card" style="margin-top: 3rem; padding: 4rem;">
-          <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Overview</h3>
-          <p style="color: var(--text-muted); line-height: 1.8;">A mobile-first French course with 60+ chapters. Tap any word to hear it and tick off topics as you learn. <strong>Your progress is saved online with your Google account</strong>, so it follows you to any phone or computer.</p>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Key Features</h3>
-          <ul class="detail-list"><li><strong>Tap to hear:</strong> Any French word or sentence is spoken aloud (Web Speech API).</li><li><strong>TEF/TCF Speaking Practice:</strong> Dedicated speaking-first roadmap with 1-tap Gemini Live prompts, bilingual EN/FR Phone TTS lectures, and spaced-recall drills.</li><li><strong>A1, A2 &amp; B1 Classes:</strong> 60+ chapters, B1 revision tables, offline-ready service worker, and per-topic checklists.</li><li><strong>Progress saved online:</strong> sign in with Google and your progress syncs across all your devices (Firebase Auth + Firestore).</li><li><strong>Installable:</strong> Home-screen app (PWA) with swipe navigation between chapters.</li><li><strong>Study tools:</strong> One-tap "Copy for Gemini" lesson plus study prompt, dictation &amp; flashcard Study Session, and A1/A2 cheat sheets.</li><li><strong>Private journal:</strong> Password-protected, encrypted journal page.</li></ul>
-          <h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Tech Stack</h3>
-          <div class="tech-stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PWA</span><span>Firebase Auth</span><span>Firestore</span><span>Web Speech API</span></div>
-          <p style="margin-top: 2rem;"><a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener">Open the live app ↗</a></p><h3 style="font-size: 1.5rem; margin: 3rem 0 1.5rem;">Screenshots</h3><div class="project-grid" style="margin-top: 1rem;"><div class="mini-card" style="padding: 1rem;"><img src="French/how-it-works.png" alt="How it works" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">How it works</p></div><div class="mini-card" style="padding: 1rem;"><img src="French/chapter.png" alt="Chapter page" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Chapter page</p></div><div class="mini-card" style="padding: 1rem;"><img src="French/study-plan.png" alt="Study planner" loading="lazy" style="width:100%; border-radius: 12px; cursor: zoom-in;" onclick="openLightbox(this.src, this.alt)"><p style="margin: .6rem 0 0; color: var(--text-muted);">Study planner</p></div></div>
-          <a class="back-btn" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+      <section style="max-width: 1120px; padding-top: 90px; padding-bottom: 110px;">
+        <div class="vh-deck" id="frDeck">
+
+          <!-- SLIDE 1: HERO + INTERACTIVE TAP-TO-HEAR -->
+          <article class="vh-slide in-view" data-slide="1">
+            <div class="vh-slide-top"><span class="vh-kicker">/ french class notes</span><span class="vh-num">01 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">Learn French.<br>Tap any word<br>to hear it.</h2>
+                <p class="vh-slide-hero">Mobile-first A1/A2/B1 French study app with 60+ chapters, built from my phone.</p>
+                <p style="margin-top: 1.2rem;"><a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener">Open live app &#8599;</a></p>
+              </div>
+              <div>
+                <h3 class="vh-sim-hint" style="margin: 0 0 14px; font-size: 1.35rem; color: #38bdf8;">Tap a phrase to hear it 🔊</h3>
+                <div class="vh-sim" style="margin: 0 auto; border-color: rgba(56,189,248,.5);" id="frDemoBox">
+                  <div class="phone-notch"></div>
+                  <div class="vh-sim-scr" style="min-height: 320px; border-color: rgba(56,189,248,.22);">
+                    <div class="vh-sim-top">
+                      <span style="font-family:'Syne',sans-serif;font-weight:800;color:#38bdf8;font-size:.95rem;">🇫🇷 French Notes</span>
+                      <span class="vh-sim-chip slime">A1 · B1</span>
+                    </div>
+                    <button type="button" class="vh-sim-card" style="width:100%;text-align:left;cursor:pointer;border-color:rgba(56,189,248,.3);" data-fr="Bonjour ! Comment ça va ?" data-en="Hello! How are you?">
+                      <div><b>Bonjour ! Comment ça va ?</b><small>A1 · Everyday greeting</small></div>
+                      <span class="vh-sim-act" style="border-color:#38bdf8;color:#7dd3fc;background:rgba(56,189,248,.16);">🔊</span>
+                    </button>
+                    <button type="button" class="vh-sim-card" style="width:100%;text-align:left;cursor:pointer;border-color:rgba(56,189,248,.3);" data-fr="Je voudrais un café, s'il vous plaît." data-en="I would like a coffee, please.">
+                      <div><b>Je voudrais un café, s'il vous plaît.</b><small>A2 · Ordering politely</small></div>
+                      <span class="vh-sim-act" style="border-color:#38bdf8;color:#7dd3fc;background:rgba(56,189,248,.16);">🔊</span>
+                    </button>
+                    <button type="button" class="vh-sim-card" style="width:100%;text-align:left;cursor:pointer;border-color:rgba(56,189,248,.3);" data-fr="On se retrouve à dix-huit heures ?" data-en="Shall we meet at 6 PM?">
+                      <div><b>On se retrouve à 18 heures ?</b><small>B1 · TEF Speaking drill</small></div>
+                      <span class="vh-sim-act" style="border-color:#38bdf8;color:#7dd3fc;background:rgba(56,189,248,.16);">🔊</span>
+                    </button>
+                    <div id="frDemoOut" style="margin-top:auto;padding:10px 12px;border-radius:12px;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.3);font-size:.82rem;color:#e2e8f0;font-weight:700;">
+                      ✨ Tap any phrase above to hear native French Web Speech TTS.
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- SLIDE 2: SPEAKING PRACTICE -->
+          <article class="vh-slide" data-slide="2">
+            <div class="vh-slide-top"><span class="vh-kicker">/ speaking first</span><span class="vh-num">02 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">Speak first.<br>TEF &amp; TCF ready.</h2>
+                <p class="vh-slide-hero">1-tap Gemini Live speaking drills, bilingual EN/FR phone lectures, and spaced-recall practice.</p>
+              </div>
+              <div class="vh-phone-frame"><img src="French/chapter.png" alt="French chapter page" loading="lazy" onclick="openLightbox(this.src, this.alt)"></div>
+            </div>
+          </article>
+
+          <!-- SLIDE 3: 60+ CHAPTERS & CLOUD SYNC -->
+          <article class="vh-slide" data-slide="3">
+            <div class="vh-slide-top"><span class="vh-kicker">/ offline pwa + cloud</span><span class="vh-num">03 / 04</span></div>
+            <div class="vh-split">
+              <div>
+                <h2 class="vh-title">60+ chapters.<br>Synced everywhere.</h2>
+                <p class="vh-slide-hero">Installable home-screen PWA with offline chapters, swipe navigation, and Google cloud progress sync.</p>
+              </div>
+              <div class="vh-phone-frame"><img src="French/study-plan.png" alt="French study planner" loading="lazy" onclick="openLightbox(this.src, this.alt)"></div>
+            </div>
+          </article>
+
+          <!-- SLIDE 4: STACK & LIVE APP -->
+          <article class="vh-slide" data-slide="4">
+            <div class="vh-slide-top"><span class="vh-kicker">/ stack &amp; tools</span><span class="vh-num">04 / 04</span></div>
+            <h2 class="vh-title">Built on my phone.<br>Used every day.</h2>
+            <p class="vh-slide-hero">Zero frameworks — fast plain HTML/CSS/JS, Firebase sync, and an encrypted private study journal.</p>
+            <div class="tech-stack" style="margin-bottom: 1.8rem;"><span>HTML / CSS / JS</span><span>PWA Offline</span><span>Web Speech API</span><span>Firebase Auth</span><span>Firestore</span><span>Gemini Live Drills</span></div>
+            <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center;">
+              <a class="live-btn" href="https://aswinksanthosh.github.io/French-Notes/" target="_blank" rel="noopener">Open live app &#8599;</a>
+              <a class="back-btn" style="margin: 0;" onclick="switchView('home', 'about', 0)">&larr; Return to Base</a>
+            </div>
+          </article>
+
         </div>
       </section>
     </div>
@@ -2293,6 +2358,38 @@ Avoid: team sync</pre>
         }, { threshold: 0.35 });
         stageIO.observe(stage);
       });
+
+      // Interactive French Tap-to-Hear Demo (#view-project4) + slide reveal for #frDeck
+      (() => {
+        const frSlides = document.querySelectorAll('#frDeck .vh-slide');
+        if (frSlides.length) {
+          const fio = new IntersectionObserver((entries) => {
+            entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('in-view'); });
+          }, { threshold: 0.25 });
+          frSlides.forEach((s) => fio.observe(s));
+        }
+        const frBox = document.getElementById('frDemoBox');
+        const frOut = document.getElementById('frDemoOut');
+        if (!frBox || !frOut) return;
+        frBox.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-fr]');
+          if (!btn) return;
+          const fr = btn.dataset.fr;
+          const en = btn.dataset.en;
+          frOut.textContent = `🔊 "${fr}" — ${en}`;
+          frBox.querySelectorAll('button[data-fr]').forEach((b) => { b.style.borderColor = 'rgba(56,189,248,.3)'; });
+          btn.style.borderColor = '#38bdf8';
+          try {
+            if ('speechSynthesis' in window) {
+              window.speechSynthesis.cancel();
+              const u = new SpeechSynthesisUtterance(fr);
+              u.lang = 'fr-FR';
+              u.rate = 0.92;
+              window.speechSynthesis.speak(u);
+            }
+          } catch {}
+        });
+      })();
 
       // Live AI Slime Bot demo cycle in Vibe Hub Slide 4
       const sPill = document.getElementById('slimeDemoPill');
